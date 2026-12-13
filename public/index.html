@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎬 MovieHub — Trending · Free · Classics</title>
+<style>
+  * { margin:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:#0f172a; color:#e2e8f0; min-height:100vh; }
+
+  /* HEADER */
+  header {
+    background:linear-gradient(135deg,#1e293b,#0f172a);
+    padding:16px 24px; position:sticky; top:0; z-index:50;
+    border-bottom:1px solid #334155;
+  }
+  .top { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .logo { font-size:22px; font-weight:800; white-space:nowrap; }
+  .logo span { color:#f59e0b; }
+  .search-box { flex:1; min-width:180px; max-width:480px; position:relative; }
+  .search-box input {
+    width:100%; padding:11px 16px 11px 40px; border-radius:99px;
+    border:2px solid #334155; background:#1e293b; color:#e2e8f0;
+    font-size:14px; outline:none;
+  }
+  .search-box input:focus { border-color:#3b82f6; }
+  .search-box::before { content:'🔍'; position:absolute; left:13px; top:50%;
+    transform:translateY(-50%); }
+  .badge { background:#22c55e; color:#000; font-size:11px; font-weight:700;
+    padding:4px 10px; border-radius:99px; white-space:nowrap; }
+
+  /* TABS */
+  .tabs { display:flex; gap:6px; margin-top:14px; overflow-x:auto; }
+  .tab {
+    padding:9px 18px; border-radius:99px; cursor:pointer; white-space:nowrap;
+    background:#1e293b; border:1px solid #334155; color:#94a3b8;
+    font-size:14px; font-weight:600; transition:.15s;
+  }
+  .tab:hover { color:#e2e8f0; }
+  .tab.active { background:#3b82f6; color:#fff; border-color:#3b82f6; }
+
+  /* CONTENT */
+  .section-title {
+    padding:22px 24px 6px; font-size:18px; font-weight:700;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-sub { padding:0 24px 8px; color:#94a3b8; font-size:13px; }
+
+  .grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:18px; padding:16px 24px; max-width:1400px; margin:0 auto;
+  }
+  .card {
+    background:#1e293b; border-radius:12px; overflow:hidden;
+    cursor:pointer; transition:.2s; border:1px solid #334155;
+    position:relative;
+  }
+  .card:hover { transform:translateY(-4px); border-color:#3b82f6;
+    box-shadow:0 8px 24px rgba(59,130,246,.15); }
+  .poster {
+    width:100%; aspect-ratio:2/3; object-fit:cover;
+    background:#334155; display:block;
+  }
+  .rating {
+    position:absolute; top:8px; right:8px; background:rgba(0,0,0,.8);
+    color:#f59e0b; font-size:12px; font-weight:700; padding:3px 8px;
+    border-radius:6px;
+  }
+  .src-tag {
+    position:absolute; top:8px; left:8px; font-size:10px; font-weight:700;
+    padding:3px 7px; border-radius:6px; color:#fff;
+  }
+  .src-trending { background:#ef4444; }
+  .src-youtube { background:#dc2626; }
+  .src-archive { background:#8b5cf6; }
+  .card-info { padding:10px 12px; }
+  .card-title { font-size:13px; font-weight:600; line-height:1.3;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    overflow:hidden; }
+  .card-meta { font-size:11px; color:#94a3b8; margin-top:4px; }
+
+  /* LOADER */
+  .loader { display:none; text-align:center; padding:60px 20px; }
+  .loader.show { display:block; }
+  .spinner { width:44px; height:44px; border:4px solid #334155;
+    border-top-color:#3b82f6; border-radius:50%;
+    animation:spin .8s linear infinite; margin:0 auto 14px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* PAGER */
+  .pager { display:flex; justify-content:center; gap:10px; padding:20px; }
+  .pager button { padding:10px 22px; border-radius:8px;
+    border:1px solid #334155; background:#1e293b; color:#e2e8f0;
+    font-size:14px; cursor:pointer; }
+  .pager button:hover { background:#334155; }
+  .pager button:disabled { opacity:.3; cursor:default; }
+  .pager span { padding:10px 6px; color:#94a3b8; font-size:14px; }
+
+  /* MODAL */
+  .modal { display:none; position:fixed; inset:0; z-index:100;
+    background:rgba(0,0,0,.93); overflow-y:auto; }
+  .modal.show { display:block; }
+  .modal-inner { max-width:960px; margin:0 auto; padding:20px; }
+  .close-btn { position:fixed; top:16px; right:16px; z-index:110;
+    background:#ef4444; color:#fff; border:0; border-radius:50%;
+    width:44px; height:44px; font-size:20px; cursor:pointer; }
+  .player-wrap { position:relative; padding-top:56.25%; background:#000;
+    border-radius:12px; overflow:hidden; margin-top:40px; }
+  .player-wrap iframe, .player-wrap video {
+    position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .detail-title { font-size:22px; font-weight:700; margin-top:18px; }
+  .detail-meta { color:#94a3b8; font-size:14px; margin-top:6px; }
+  .detail-desc { color:#cbd5e1; font-size:14px; line-height:1.6;
+    margin-top:14px; background:#1e293b; padding:16px; border-radius:10px; }
+  .actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .btn { padding:13px 26px; border-radius:10px; font-size:15px;
+    font-weight:700; cursor:pointer; border:0; text-decoration:none;
+    display:inline-block; }
+  .btn-play { background:#3b82f6; color:#fff; }
+  .btn-play:hover { background:#2563eb; }
+  .btn-ext { background:#334155; color:#e2e8f0; }
+  .btn-ext:hover { background:#475569; }
+
+  .footer { text-align:center; padding:30px; color:#64748b; font-size:12px;
+    border-top:1px solid #1e293b; margin-top:30px; }
+  .footer a { color:#3b82f6; text-decoration:none; }
+
+  .empty { grid-column:1/-1; text-align:center; color:#94a3b8;
+    padding:50px 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">🎬 Movie<span>Hub</span></div>
+    <div class="search-box">
+      <input id="search" type="text" placeholder="Search movies, directors, genres..."
+             autocomplete="off">
+    </div>
+    <span class="badge">✅ 100% LEGAL</span>
+  </div>
+  <div class="tabs">
+    <div class="tab active" data-tab="trending" onclick="switchTab('trending')">🔥 Trending</div>
+    <div class="tab" data-tab="free" onclick="switchTab('free')">🎥 Free Movies</div>
+    <div class="tab" data-tab="classics" onclick="switchTab('classics')">📜 Classics</div>
+    <div class="tab" data-tab="search" onclick="switchTab('search')" id="searchTab" style="display:none">🔍 Results</div>
+  </div>
+</header>
+
+<!-- LOADER -->
+<div class="loader show" id="loader">
+  <div class="spinner"></div>
+  <div style="color:#94a3b8">Loading movies...</div>
+</div>
+
+<!-- TRENDING -->
+<div id="sec-trending">
+  <div class="section-title">🔥 Trending Now <small style="color:#94a3b8;font-weight:400;font-size:13px">— 2023-2026 hits with trailers</small></div>
+  <div class="section-sub">Click any movie → watch official trailer + full info</div>
+  <div class="grid" id="grid-trending"></div>
+</div>
+
+<!-- FREE -->
+<div id="sec-free" style="display:none">
+  <div class="section-title">🎥 Free Movies <small style="color:#94a3b8;font-weight:400;font-size:13px">— official YouTube, full length</small></div>
+  <div class="section-sub">Full movies uploaded legally on YouTube — watch free</div>
+  <div class="grid" id="grid-free"></div>
+</div>
+
+<!-- CLASSICS -->
+<div id="sec-classics" style="display:none">
+  <div class="section-title">📜 Classic Films <small style="color:#94a3b8;font-weight:400;font-size:13px">— Internet Archive, direct play</small></div>
+  <div class="section-sub">Public domain movies — stream directly, no ads</div>
+  <div class="grid" id="grid-classics"></div>
+  <div class="pager" id="pager"></div>
+</div>
+
+<!-- SEARCH RESULTS -->
+<div id="sec-search" style="display:none">
+  <div class="section-title">🔍 Search Results</div>
+  <div class="grid" id="grid-search"></div>
+</div>
+
+<!-- PLAYER MODAL -->
+<div class="modal" id="modal">
+  <button class="close-btn" onclick="closePlayer()">✕</button>
+  <div class="modal-inner">
+    <div class="player-wrap" id="playerWrap"></div>
+    <div class="detail-title" id="dTitle"></div>
+    <div class="detail-meta" id="dMeta"></div>
+    <div class="actions" id="dActions"></div>
+    <div class="detail-desc" id="dDesc"></div>
+  </div>
+</div>
+
+<div class="footer">
+  Sources: <a href="https://www.themoviedb.org" target="_blank">TMDb</a> ·
+  <a href="https://youtube.com" target="_blank">YouTube (official)</a> ·
+  <a href="https://archive.org" target="_blank">Internet Archive</a><br>
+  All content legally available. Built as educational practice project.
+</div>
+
+<script>
+let curTab = 'trending', classicPage = 1, classicTotal = 1;
+const loader = document.getElementById('loader');
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const FALLBACK_POSTER = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300">' +
+  '<rect fill="#334155" width="200" height="300"/>' +
+  '<text x="50%" y="50%" fill="#94a3b8" text-anchor="middle" dy=".3em" font-size="40">🎬</text></svg>');
+
+function card(m, source) {
+  const srcTag = source === 'trending' ? '<span class="src-tag src-trending">🔥 HOT</span>'
+    : source === 'youtube' ? '<span class="src-tag src-youtube">▶ FREE</span>'
+    : '<span class="src-tag src-archive">📜</span>';
+  const rating = m.rating && m.rating !== '—'
+    ? `<span class="rating">⭐ ${esc(m.rating)}</span>` : '';
+  const meta = source === 'archive'
+    ? `${esc(m.year || '—')} · ${(m.downloads||0).toLocaleString()} plays`
+    : `${esc(m.year || '—')}${m.channel ? ' · ' + esc(m.channel) : ''}`;
+  return `
+    <div class="card" onclick="openDetail('${source}','${esc(m.id)}')">
+      ${srcTag}${rating}
+      <img class="poster" loading="lazy" src="${esc(m.poster || m.thumb || FALLBACK_POSTER)}"
+           onerror="this.src='${FALLBACK_POSTER}'">
+      <div class="card-info">
+        <div class="card-title">${esc(m.title)}</div>
+        <div class="card-meta">${meta}</div>
+      </div>
+    </div>`;
+}
+
+// ── TABS ──
+function switchTab(tab) {
+  curTab = tab;
+  document.querySelectorAll('.tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.tab === tab));
+  ['trending','free','classics','search'].forEach(t =>
+    document.getElementById('sec-' + t).style.display = t === tab ? '' : 'none');
+}
+
+// ── LOAD SECTIONS ──
+async function loadTrending() {
+  loader.classList.add('show');
+  try {
+    const r = await fetch('/api/trending');
+    const d = await r.json();
+    document.getElementById('grid-trending').innerHTML =
+      d.movies.map(m => card(m, 'trending')).join('') ||
+      '<div class="empty">No movies found</div>';
+  } catch (e) {
+    document.getElementById('grid-trending').innerHTML =
+      `<div class="empty">Error: ${esc(e.message)}</div>`;
+  } finally { loader.classList.remove('show'); }
+}
+
+async function loadFree() {
+  loader.classList.add('show');
+  try {
+    const r = await fetch('/api/free');
+    const d = await r.json();
+    document.getElementById('grid-free').innerHTML =
+      d.movies.map(m => card(m, 'youtube')).join('');
+  } catch (e) {
+    document.getElementById('grid-free').innerHTML =
+      `<div class="empty">Error: ${esc(e.message)}</div>`;
+  } finally { loader.classList.remove('show'); }
+}
+
+async function loadClassics(page) {
+  classicPage = page || 1;
+  loader.classList.add('show');
+  try {
+    const r = await fetch(`/api/classics?page=${classicPage}`);
+    const d = await r.json();
+    classicTotal = Math.max(1, Math.ceil(d.total / 24));
+    document.getElementById('grid-classics').innerHTML =
+      d.movies.map(m => card(m, 'archive')).join('') ||
+      '<div class="empty">No classics found</div>';
+    document.getElementById('pager').innerHTML = `
+      <button ${classicPage<=1?'disabled':''} onclick="loadClassics(${classicPage-1})">← Prev</button>
+      <span>Page ${classicPage} of ${classicTotal} (${d.total.toLocaleString()} films)</span>
+      <button ${classicPage>=classicTotal?'disabled':''} onclick="loadClassics(${classicPage+1})">Next →</button>`;
+  } catch (e) {
+    document.getElementById('grid-classics').innerHTML =
+      `<div class="empty">Error: ${esc(e.message)}</div>`;
+  } finally { loader.classList.remove('show'); }
+}
+
+// ── DETAIL + PLAYER ──
+async function openDetail(source, id) {
+  const modal = document.getElementById('modal');
+  const wrap = document.getElementById('playerWrap');
+  modal.classList.add('show');
+  wrap.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div class="spinner"></div></div>';
+  document.getElementById('dTitle').textContent = 'Loading...';
+  document.getElementById('dMeta').textContent = '';
+  document.getElementById('dDesc').textContent = '';
+  document.getElementById('dActions').innerHTML = '';
+
+  try {
+    const r = await fetch(`/api/detail/${source}:${id}`);
+    const d = await r.json();
+    if (d.error) throw new Error(d.error);
+
+    document.getElementById('dTitle').textContent = d.title;
+    const bits = [d.year, d.director || d.creator || d.channel, d.genre?.join(', ')]
+      .filter(Boolean);
+    document.getElementById('dMeta').textContent = bits.join(' · ');
+    document.getElementById('dDesc').textContent =
+      (d.overview || d.description || 'No description available.').slice(0, 700);
+
+    // Player: embed (trailer / youtube / archive) or direct video
+    if (d.videoUrl) {
+      wrap.innerHTML = `<video controls autoplay src="${esc(d.videoUrl)}"></video>`;
+    } else if (d.embedUrl) {
+      wrap.innerHTML = `<iframe src="${esc(d.embedUrl)}" allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+    } else {
+      wrap.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8">No playable source</div>';
+    }
+
+    // Action buttons
+    let btns = '';
+    if (d.trailer || d.ytId) {
+      btns += `<a class="btn btn-ext" target="_blank"
+        href="https://www.youtube.com/watch?v=${esc(d.trailer || d.ytId)}">▶ YouTube</a>`;
+    }
+    if (source === 'arc') {
+      btns += `<a class="btn btn-ext" target="_blank"
+        href="https://archive.org/details/${esc(id)}">🌐 Archive.org</a>`;
+    }
+    if (d.tmdb) {
+      btns += `<a class="btn btn-ext" target="_blank"
+        href="https://www.themoviedb.org/movie/${esc(d.tmdb)}">ℹ️ TMDb</a>`;
+    }
+    document.getElementById('dActions').innerHTML = btns;
+  } catch (e) {
+    wrap.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f87171">Error: ${esc(e.message)}</div>`;
+  }
+}
+
+function closePlayer() {
+  document.getElementById('modal').classList.remove('show');
+  document.getElementById('playerWrap').innerHTML = '';
+}
+
+// ── SEARCH ──
+let timer;
+document.getElementById('search').addEventListener('input', e => {
+  clearTimeout(timer);
+  timer = setTimeout(() => doSearch(e.target.value.trim()), 400);
+});
+
+async function doSearch(q) {
+  if (!q) {
+    document.getElementById('searchTab').style.display = 'none';
+    switchTab(curTab === 'search' ? 'trending' : curTab);
+    return;
+  }
+  document.getElementById('searchTab').style.display = '';
+  switchTab('search');
+  loader.classList.add('show');
+  try {
+    const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+    const d = await r.json();
+    document.getElementById('grid-search').innerHTML =
+      d.results.map(m => card(m, m.source === 'trending' ? 'trending'
+        : m.source === 'youtube' ? 'youtube' : 'archive')).join('') ||
+      `<div class="empty">No results for "${esc(q)}"</div>`;
+  } catch (e) {
+    document.getElementById('grid-search').innerHTML =
+      `<div class="empty">Error: ${esc(e.message)}</div>`;
+  } finally { loader.classList.remove('show'); }
+}
+
+// ── INIT ──
+loadTrending();
+loadFree();
+loadClassics(1);
+</script>
+</body>
+</html>
