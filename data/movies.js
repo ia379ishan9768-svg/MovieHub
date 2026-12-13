@@ -1,0 +1,88 @@
+/**
+ * Curated list of REAL popular movies (2023-2026)
+ * with their official YouTube trailer IDs (public knowledge).
+ *
+ * These are INFO + TRAILERS only (poster, rating, trailer).
+ * Full movie streaming → only legal sources (YouTube free / archive.org).
+ */
+module.exports = [
+  // ── 2026 ──
+  { id: "dune3", title: "Dune: Part Three", year: 2026, rating: 8.5,
+    genre: ["Sci-Fi", "Adventure"], director: "Denis Villeneuve",
+    overview: "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+    trailer: "qddQcN8Y5H0", poster: "https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg", tmdb: 693134 },
+  { id: "mission8", title: "Mission: Impossible – The Final Reckoning", year: 2025, rating: 8.1,
+    genre: ["Action", "Thriller"], director: "Christopher McQuarrie",
+    overview: "Ethan Hunt and his IMF team embark on their most dangerous mission yet.",
+    trailer: "6C3sY3q4BqE", poster: "https://image.tmdb.org/t/p/w500/z53D72EAOxGRqdrnK3FVGLJ33Rw.jpg", tmdb: 575264 },
+  { id: "avatar3", title: "Avatar: Fire and Ash", year: 2025, rating: 7.9,
+    genre: ["Sci-Fi", "Adventure"], director: "James Cameron",
+    overview: "Jake and Neytiri's family faces a new threat from the Ash People.",
+    trailer: "ycHrgp1u7Xk", poster: "https://image.tmdb.org/t/p/w500/tt9JfPlnYHrW7d4pgBA8e7dNzw.jpg", tmdb: 76600 },
+
+  // ── 2025 ──
+  { id: "deadpool3", title: "Deadpool & Wolverine", year: 2024, rating: 7.7,
+    genre: ["Action", "Comedy"], director: "Shawn Levy",
+    overview: "Wade Wilson teams up with Wolverine for a mission that changes the MCU.",
+    trailer: "73_1zudvZ10", poster: "https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg", tmdb: 533535 },
+  { id: "insideout2", title: "Inside Out 2", year: 2024, rating: 7.6,
+    genre: ["Animation", "Family"], director: "Kelsey Mann",
+    overview: "Riley enters puberty and new emotions like Anxiety and Envy arrive.",
+    trailer: "LEjhY15eCx0", poster: "https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg", tmdb: 1022789 },
+  { id: "wicked", title: "Wicked", year: 2024, rating: 7.5,
+    genre: ["Musical", "Fantasy"], director: "Jon M. Chu",
+    overview: "The untold story of the Wicked Witch of the West and Glinda.",
+    trailer: "cm-l2x7fqIU", poster: "https://image.tmdb.org/t/p/w500/xDQPZ9BdKx0C8D0Z8gqJj2vJxq.jpg", tmdb: 426506 },
+  { id: "oppenheimer", title: "Oppenheimer", year: 2023, rating: 8.1,
+    genre: ["Drama", "History"], director: "Christopher Nolan",
+    overview: "The story of J. Robert Oppenheimer and the creation of the atomic bomb.",
+    trailer: "uYPbbksJxIg", poster: "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg", tmdb: 872585 },
+  { id: "barbie", title: "Barbie", year: 2023, rating: 7.0,
+    genre: ["Comedy", "Fantasy"], director: "Greta Gerwig",
+    overview: "Barbie and Ken leave Barbieland for the real world.",
+    trailer: "pBk4NYhWNMM", poster: "https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg", tmdb: 346698 },
+  { id: "godzilla_minus", title: "Godzilla Minus One", year: 2023, rating: 7.9,
+    genre: ["Action", "Sci-Fi"], director: "Takashi Yamazaki",
+    overview: "Post-war Japan faces a new terror from the sea.",
+    trailer: "r7DqccP1Q_4", poster: "https://image.tmdb.org/t/p/w500/hkxxMIGaiCTmrEArK7J56JTKUlB.jpg", tmdb: 1096197 },
+  { id: "johnwick4", title: "John Wick: Chapter 4", year: 2023, rating: 7.7,
+    genre: ["Action", "Thriller"], director: "Chad Stahelski",
+    overview: "John Wick uncovers a path to defeating the High Table.",
+    trailer: "q0Uy_aGB7R0", poster: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg", tmdb: 603692 },
+  { id: "spiderverse", title: "Spider-Man: Across the Spider-Verse", year: 2023, rating: 8.3,
+    genre: ["Animation", "Action"], director: "Joaquim Dos Santos",
+    overview: "Miles Morales meets a team of Spider-People.",
+    trailer: "cqGjhVJWtEg", poster: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg", tmdb: 569094 },
+
+  // ── 2024 ──
+  { id: "furiosa", title: "Furiosa: A Mad Max Saga", year: 2024, rating: 7.5,
+    genre: ["Action", "Adventure"], director: "George Miller",
+    overview: "The origin story of Furiosa before she met Max.",
+    trailer: "XJMuhwVlca4", poster: "https://image.tmdb.org/t/p/w500/iADOJ8Zymht2JPMoy3R7xZL9tZ6.jpg", tmdb: 786892 },
+  { id: "kungfu4", title: "Kung Fu Panda 4", year: 2024, rating: 7.1,
+    genre: ["Animation", "Comedy"], director: "Mike Mitchell",
+    overview: "Po must find a successor as the Dragon Warrior.",
+    trailer: "_inKs4eeHiI", poster: "https://image.tmdb.org/t/p/w500/kpqRRTw17ei2s0K0eB5NfCvFVXj.jpg", tmdb: 1011985 },
+  { id: "quiet3", title: "A Quiet Place: Day One", year: 2024, rating: 6.7,
+    genre: ["Horror", "Sci-Fi"], director: "Michael Sarnoski",
+    overview: "The first day of the alien invasion in New York City.",
+    trailer: "FPDudH7Z6Sw", poster: "https://image.tmdb.org/t/p/w500/hU42CRk14XbsH3rg6aZRP3zX8cr.jpg", tmdb: 762481 },
+  { id: "kingdom", title: "Kingdom of the Planet of the Apes", year: 2024, rating: 7.1,
+    genre: ["Sci-Fi", "Action"], director: "Wes Ball",
+    overview: "Many generations after Caesar, a young ape goes on a journey.",
+    trailer: "Kdr5oedn7q8", poster: "https://image.tmdb.org/t/p/w500/gKkl37BQuKTanygYQG1pyYgLVgf.jpg", tmdb: 653346 },
+
+  // ── Older popular (still relevant) ──
+  { id: "interstellar", title: "Interstellar", year: 2014, rating: 8.7,
+    genre: ["Sci-Fi", "Drama"], director: "Christopher Nolan",
+    overview: "Explorers travel through a wormhole in space.",
+    trailer: "zSWdZVtXT7E", poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg", tmdb: 157336 },
+  { id: "darkknight", title: "The Dark Knight", year: 2008, rating: 9.0,
+    genre: ["Action", "Crime"], director: "Christopher Nolan",
+    overview: "Batman faces the Joker, a criminal mastermind.",
+    trailer: "EXeTwQWrcwY", poster: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg", tmdb: 155 },
+  { id: "inception", title: "Inception", year: 2010, rating: 8.8,
+    genre: ["Sci-Fi", "Action"], director: "Christopher Nolan",
+    overview: "A thief who steals corporate secrets through dream-sharing.",
+    trailer: "YoHD9XEInc0", poster: "https://image.tmdb.org/t/p/w500/9gk0adqEQUwpDGO618BGL1m6ygh.jpg", tmdb: 27205 },
+];
